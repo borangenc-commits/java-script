@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>şifre doğrulama</title>
+</head>
+<body>
+    <h3>Şifre Doğrulama</h3>
+
+    <input type="text" id="sifre" >Güçlü bir şifre giriniz
+    <button onclick="kontrolEt()">Şifre Doğrula</button>
+    <div id="kurallar">
+        <div class="kural">En az 8 karakter </div>
+        <div class="kural">En az bir büyük harf</div>
+        <div class="kural">En az bir küçük harf</div>
+        <div class="kural">En az bir rakam</div>
+    </div>
+    <div id="sonuc"></div>
+    
+</body>
+<script>
+    function kontrolEt(){
+        let sifre = document.getElementById("sifre").value;
+        let sonucDiv = document.getElementById("sonuc");
+
+        //kuralları kontrol et
+        let uzunluk = sifre.length >=8;
+        let buyukharf = /[A-Z]/.test(sifre);
+        let kucukharf = /[a-z]/.test(sifre);
+        let rakam = /\d/.test(sifre);
+
+        //sonuc
+        if(uzunluk&& buyukharf && kucukharf && rakam){
+            sonucDiv.innerHTML = "Şifre geçerli";
+            sonucDiv.style.color = "green";
+        
+        }
+        else{
+            sonucDiv.innerHTML = "Şifre geçersiz";
+            sonucDiv.style.color = "red";
+        }
+    }
+</script>
+
+
+</html>
